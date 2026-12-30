@@ -1,0 +1,81 @@
+#playground { position: relative; min-width: 0 }
+#screen {
+  position: relative; min-width: 0; padding: 8px; border-radius: var(--radius);
+  background: var(--terminal); color: var(--terminal-fg);
+  border: 1px solid transparent; box-shadow: var(--shadow);
+}
+#screen:focus-within { outline: 2px solid var(--focus); outline-offset: 2px }
+#screen[data-light] { border-color: var(--field) }
+#terminal { display: block; width: 100%; height: clamp(452px, 56vh, 616px); cursor: default; touch-action: pinch-zoom; user-select: none }
+#keys { position: absolute; width: 2px; height: 2px; resize: none; pointer-events: none; padding: 0; top: 12px; left: 12px; opacity: 0; font-size: 16px; overflow: clip; border: 0 }
+#notice { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 16px; font: 15px/1.65 var(--mono); background: inherit; color: inherit; text-align: center; padding: 20px; border-radius: inherit }
+#notice .retry { background: transparent; min-height: 44px; border: 1px solid; border-radius: 4px; padding: 4px 20px }
+#controls, .tools, .tools button, .tools label, #touchkeys { display: flex; align-items: center }
+#controls { justify-content: space-between; flex-direction: row-reverse; padding-top: 16px; color: var(--muted); font-size: 14px; gap: 0 12px }
+.tools { gap: 8px }
+.tools button, .tools label, #tour button {
+  min-height: 44px; min-width: 44px; justify-content: center; gap: 8px;
+  border-radius: var(--radius); color: var(--body); position: relative;
+  transition: background-color var(--duration) linear, color var(--duration) linear;
+}
+.tools button:active, #tour button:active { transform: translateY(1px) }
+.tools button { padding: 0 12px 0 10px }
+.tools select {
+  min-height: 44px; border: 1px solid var(--field); border-radius: var(--radius); display: block;
+  padding: 0 28px 0 12px; appearance: none; font: inherit; color: inherit; text-overflow: ellipsis;
+}
+.tools select option { color: var(--ink); background: var(--paper) }
+.tools label > svg { position: absolute; right: 8px; top: 14px; width: 16px; height: 16px; pointer-events: none }
+#sample { width: 108px }
+#palette { width: 152px }
+#touchkeys { display: none; gap: 4px; flex-wrap: wrap; padding: 0 0 4px }
+#touchkeys button { background: var(--tint); min-height: 44px; min-width: 40px; flex: 1; padding: 4px; border-radius: 4px; font: 13px/1.2 var(--mono); white-space: nowrap }
+#touchkeys button:active,.tools button:active { background: var(--highlight) }
+#playground.expanded { position: fixed; inset: 0; z-index: 10; padding: 12px; background: var(--paper); display: flex; flex-direction: column; overscroll-behavior: contain }
+.expanded #screen { flex: 1; min-height: 0; position: relative }
+.expanded #terminal { height: 100% }
+html:has(.expanded) { overflow-y: clip }
+#tour { display: flex; align-items: center; margin-top: 16px; gap: 16px; color: var(--body); position: relative; padding-bottom: 8px }
+#tour > div { display: flex; margin-left: auto; flex: none; gap: 8px }
+#tour button { display: inline-flex; font-size: 14px; padding: 0 12px 0 10px }
+#tour svg { width: 16px; height: 16px }
+#chapter-number { font: 15px/1.3 var(--mono); color: var(--blue); white-space: nowrap }
+#caption { color: var(--ink); font-size: 16px }
+#elapsed { position: absolute; inset: auto 0 0; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform var(--duration) linear }
+@keyframes settle { from { opacity:.72; transform: translateY(8px) } to { opacity:1; transform: translateY(0) } }
+@media(prefers-reduced-motion: no-preference) {
+  #playground { animation: settle 520ms var(--curve) }
+}
+@media(hover:hover) {
+  .tools button:not(:disabled):hover,.tools label:hover,#tour button:hover { background: var(--tint); color: var(--blue) }
+  #notice button:hover { text-decoration: underline }
+}
+@media(max-width:840px){
+  #controls { display: block; font-size: 13px }
+  #controls p { margin-top: 8px }
+  .tools { justify-content: flex-start; gap: 8px }
+  #reset { margin-left: auto }
+  #screen { padding: 4px }
+  .expanded #controls p { display: none }
+  #tour { flex-wrap: wrap; gap: 4px 8px }
+  #tour > div { margin-left: 0 }
+  #caption { flex:1; min-width: 67%; font-size: 15px }
+}
+@media (pointer:coarse),(max-width:580px){
+  #touchkeys { display: flex; margin-top: 8px }
+  #controls { padding-top: 12px }
+  #reset span { display: none }
+  #screen { margin-inline: -8px }
+  #terminal { height: 340px }
+  #sample { width: 96px }
+  #palette { width: 136px }
+  .tools button { padding: 0 8px }
+}
+@media(max-width:377px) {
+  #controls { font-size: 12px }
+  .tools { gap: 4px }
+  #palette { width: 112px }
+  #sample { width: 76px }
+  .tools select { padding-inline: 4px 20px }
+  #touchkeys button { font-size: 12px }
+}

@@ -1,0 +1,123 @@
+/* Hallmark · shape: Workbench · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(98% 0.003 108) · accent: oklch(44% 0.16 259) · display: system-ui · body: system-ui
+ * hero: Stage · nav: left wordmark · footer: credits · signature: a real Rust desktop edits a notebook opened from the shell
+ * axes: warm white/system-ui/blue · posture: Stage · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V4 · weakest: S, replaced a static software screen with a live keyboard walkthrough in a second desktop session. */
+/* Hallmark · reworded "TerminalDesktop" to "A desktop inside your terminal" · 44b, describe the product while preserving the header wordmark. */
+/* Hallmark · waive 24b · three optical nudges beside the leading icons · Play, Reset and the walkthrough controls use 2px less padding on the icon side. */
+/* Hallmark · answered F4 · the terminal retry control is an outline, only available when the walkthrough is disabled. */
+@import url("./tokens.css");
+
+* { box-sizing: border-box }
+html, body { overflow-x: clip }
+body { margin: 0 }
+body > header, body > main, body > footer { width: min(var(--grid), 91%); margin-inline: auto }
+button, select, input { font: inherit; color: inherit }
+button, select { cursor: pointer; border: none; background: none; padding: 0; -webkit-tap-highlight-color: transparent }
+button:disabled, select:disabled { cursor: not-allowed; background: var(--disabled-bg); color: var(--disabled-ink) }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .2em }
+svg { flex: none }
+a > svg, button > svg, label > svg {
+  width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+p, h1, h2, h3 { margin: 0 }
+h1, h2, h3 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; line-height: 1.07; font-weight: 650 }
+p { text-wrap: pretty }
+[hidden] { display: none !important }
+.sr-only { position: absolute; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+header, nav, .brand, nav a, footer, .lead { display: flex; align-items: center }
+header, footer, .lead { justify-content: space-between }
+header { padding: 16px 0; border-bottom: 1px solid var(--rule) }
+.brand, nav a { color: inherit; text-decoration: none; min-height: 44px }
+.brand { gap: 12px; font-size: 23px; font-weight: 650; letter-spacing: -.045em }
+.brand img { transition: transform var(--duration) var(--curve) }
+nav { gap: 32px; font-size: 15px; font-weight: 535 }
+nav a { position: relative }
+nav .release { color: var(--blue) }
+nav a::after {
+  content: ""; position: absolute; inset: auto 0 4px;
+  height: 2px; background: var(--blue); transform-origin: left;
+  transform: scaleX(0); transition: transform var(--duration) var(--curve);
+}
+.lead { padding: 48px 0 36px; align-items: center; gap: var(--gap) }
+h1 { font-size: var(--title); letter-spacing: -.055em }
+.intro { color: var(--body); font-size: clamp(17px, 1.52vw, 21px); line-height: 1.5; margin-top: 12px; letter-spacing: -.016em }
+.primary {
+  display: inline-flex; align-items: center; min-height: 48px; gap: 8px; padding: 0 20px 0 18px;
+  font-size: 16px; font-weight: 560; background: var(--blue); color: var(--white);
+  white-space: nowrap; border-radius: var(--radius);
+  transition: transform var(--duration) var(--curve), background-color var(--duration) linear;
+}
+.primary svg { width: 18px; height: 18px; stroke-width: 2; transition: transform var(--duration) var(--curve) }
+.primary:active { transform: translateY(1px); background: var(--selected) }
+code, kbd { font: .95em/1.5 var(--mono) }
+kbd { border-radius: 4px; padding: 0 4px; border: 1px solid var(--rule); border-bottom-width: 2px; background: var(--white); color: var(--ink) }
+#gallery { scroll-margin-top: 16px }
+#hints, .fine, footer { font-size: 14px; color: var(--muted); line-height: 1.7 }
+#hints { padding-top: 4px }
+.chapter {
+  margin: 80px 0 0; padding-top: 32px; scroll-margin-top: 32px;
+  border-top: 1px solid var(--rule); display: grid;
+  grid-template-columns: minmax(0,30%) minmax(0,1fr); gap: var(--gap);
+}
+.chapter > div { max-width: 800px }
+h2 { font-size: var(--section); letter-spacing: -.05em }
+h3 { font-size: 22px; letter-spacing: -.03em; margin: 32px 0 8px }
+h3:first-child { margin-top: 4px }
+.command { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding: 8px 8px 8px 20px; border-radius: 12px; background: var(--tint) }
+.command code { min-width: 0; overflow-wrap: anywhere }
+.copy { min-width: 44px; min-height: 44px; padding: 0 8px; display: grid; place-items: center; color: var(--muted); border-radius: 4px; font-size: 14px }
+.copy:active { background: var(--highlight) }
+.copy svg { transition: transform var(--duration) var(--curve) }
+.fine { margin-top: 8px }
+.downloads { display: flex; flex-direction: column; align-items: start; margin-top: 12px }
+.downloads a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; text-decoration: none; font-weight: 550 }
+.downloads svg { width: 17px; height: 17px; transition: transform var(--duration) var(--curve) }
+footer { margin-top: 64px; border-top: 1px solid var(--rule); padding: 24px 0 40px; flex-wrap: wrap; gap: 8px }
+footer a { color: inherit }
+@media (hover:hover) {
+  a:hover { color: var(--selected) }
+  .downloads a:hover { text-decoration: underline }
+  .downloads a:hover svg { transform: translateY(2px) }
+  nav a:hover::after { transform: scaleX(1) }
+  .brand:hover img { transform: translate(-2px, -2px) }
+  .copy:hover { color: var(--blue); background: var(--highlight) }
+  .copy:hover svg { transform: translateY(-1px) }
+  .primary:enabled:hover { background: var(--press) }
+  .primary:enabled:hover svg { transform: translateX(2px); fill: currentColor }
+}
+@media (max-width: 960px) {
+  nav { gap: 24px }
+  .lead { padding: 32px 0; gap: 20px }
+  h1 { font-size: clamp(36px,4.8vw,44px) }
+  .chapter { margin-top: 72px; grid-template-columns: minmax(0,25%) minmax(0,1fr) }
+}
+@media (max-width: 760px) {
+  .chapter { grid-template-columns: minmax(0,1fr); margin-top: 56px; padding-top: 24px; gap: 24px }
+  .lead { flex-direction: column; align-items: start; padding: 28px 0 24px; gap: 16px }
+  #hints { font-size: 13px }
+  .intro { margin-top: 8px }
+  .primary { min-height: 44px; font-size: 15px }
+  .brand { font-size: 20px; gap: 8px }
+  .brand img { width: 28px; height: 28px }
+  nav { gap: 16px; font-size: 14px }
+  nav a[href^="#"] { display: none }
+  .downloads { flex-direction: row; flex-wrap: wrap; column-gap: 20px }
+}
+@media (max-width: 545px) {
+  body > header, body > main, body > footer { width: calc(100% - 32px) }
+  header { padding: 8px 0 }
+  .brand { font-size: 18px }
+  .brand img { width: 24px; height: 24px }
+  .intro { font-size: 16px }
+  .downloads { flex-direction: column; font-size: 15px }
+  .command code { font-size: 13px }
+  nav { gap: 12px; font-size: 13px }
+  footer { font-size: 13px; margin-top: 48px }
+}
+@media (max-width:350px) { .brand img { display:none } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
+}
