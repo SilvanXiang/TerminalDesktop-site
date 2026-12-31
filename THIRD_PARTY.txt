@@ -1,4 +1,4 @@
-TerminalDesktop 1.0.0 · Browser demo
+TerminalDesktop 1.0.1 · Browser demo
 
 MIT License
 
